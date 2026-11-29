@@ -290,6 +290,30 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 /* Sign in */
 .btn.google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; }
 .landing-actions { display: grid; gap: 10px; }
+/* First screen for new visitors: question, chips, answer and the pinned next step fill one phone screen;
+   the examples and fine print start below it. */
+.first-main { min-height: calc(100dvh - 8px); display: flex; flex-direction: column; }
+.first-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding: 14px 0 2px; }
+.first-top .inapp-note { flex-basis: 100%; }
+.first-signin { font-size: 15px; }
+.first-q { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 680; margin: 10px 0 12px; font-variation-settings: "opsz" 72; }
+.first-chips { margin-top: 10px; }
+.first-lead { margin: 12px 0 0; }
+.pop-answer { margin-top: 12px; padding: 10px 14px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.pop-title { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.pop-rows { list-style: none; margin: 0; padding: 0; }
+.pop-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.pop-row:first-child { border-top: 0; }
+.pop-row.best .pop-value { color: var(--accent); font-weight: 650; }
+.pop-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.pop-badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pop-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pop-none p { margin: 4px 0; font-size: 14px; }
+.pop-answer .fine { margin: 6px 0 0; font-size: 12px; }
+.first-cta { margin-top: auto; }
+.first-below { padding-top: 8px; }
+.picker-chips .chip { display: inline-flex; align-items: center; gap: 4px; }
+.picker > .condition { margin: 0; }
 .signin-form { margin: 0; }
 .signin-prompt { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14px; }
 .signin-prompt p { margin: 0 0 10px; }

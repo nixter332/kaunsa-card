@@ -1,20 +1,9 @@
 "use client";
-// Client-side sign-in pieces: landing analytics, "Try it now", the Google button (with the in-app browser warning,
-// shown only when someone taps it), and the light sign-in prompt for guests.
-import { useEffect, useState } from "react";
-import { signInWithGoogle, startGuest } from "../actions";
-import { rememberReferrer } from "./referral";
+// Client-side sign-in pieces: the Google button (with the in-app browser warning, shown only when someone taps it)
+// and the light sign-in prompt for guests.
+import { useState } from "react";
+import { signInWithGoogle } from "../actions";
 import { capture } from "@/lib/analytics";
-
-/** signin_viewed (the landing screen; name kept so the funnel stays comparable), with the share code and source. */
-export function LandingTracking() {
-  useEffect(() => {
-    const ref = rememberReferrer(window.location.search);
-    const source = new URLSearchParams(window.location.search).get("utm_source") ?? undefined;
-    capture("signin_viewed", { ref, utm_source: source, landing: "try_first" });
-  }, []);
-  return null;
-}
 
 /** Apps whose built-in browser Google refuses to sign in from ("disallowed_useragent"). */
 export function inAppBrowser(ua: string): string | undefined {
@@ -94,24 +83,6 @@ export function GoogleSignIn({ source, className = "btn google wide", onTap, chi
       </form>
       {blockedIn && <InAppBrowserNote app={blockedIn} />}
     </>
-  );
-}
-
-/** "Try it now": no Google, works in any browser. guest_started carries whose share link brought them, if any. */
-export function TryItNow() {
-  return (
-    <form action={startGuest}>
-      <button
-        className="btn primary wide"
-        onClick={() => {
-          const ref = rememberReferrer(window.location.search);
-          const source = new URLSearchParams(window.location.search).get("utm_source") ?? undefined;
-          capture("guest_started", { ref, utm_source: source }, true);
-        }}
-      >
-        Try it now
-      </button>
-    </form>
   );
 }
 

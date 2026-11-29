@@ -15,8 +15,24 @@ let started = false;
 
 export const analyticsEnabled = Boolean(KEY);
 
+/**
+ * Crawlers, link-preview fetchers and automated browsers. They never start analytics, so they send no page view and
+ * no events (PostHog's own filter catches most of these too; this makes it explicit and tested).
+ * In-app browsers are people, not bots: LinkedIn ("[LinkedInApp]"), WhatsApp ("WA4A", "WAiOS"), Instagram and
+ * Facebook ("FBAN") must not match. "LinkedInBot" and "WhatsApp/2.x" (with nothing else) are the preview fetchers.
+ */
+// "bot" only as a crawler name ("Googlebot/2.1", "AdsBot-Google", "PetalBot;"), so a Cubot phone isn't a bot.
+const BOT_UA =
+  /bot[/\-;+)]|bot$|crawler|spider|crawling|slurp|headless|lighthouse|pagespeed|facebookexternalhit|facebookcatalog|embedly|quora link preview|skypeuripreview|vkshare|^whatsapp\/|python-requests|curl\/|wget\//i;
+
+export function isBot(ua: string, webdriver = false): boolean {
+  if (webdriver) return true;
+  return BOT_UA.test(ua);
+}
+
 function start() {
   if (started || !KEY || typeof window === "undefined") return;
+  if (isBot(navigator.userAgent ?? "", Boolean(navigator.webdriver))) return;
   started = true;
   posthog.init(KEY, {
     api_host: RELAY,
@@ -36,13 +52,13 @@ function start() {
 /** `instant` sends right away by beacon, for events just before the page navigates (e.g. off to Google sign-in). */
 export function capture(event: string, props: Record<string, unknown> = {}, instant = false) {
   start();
-  if (KEY) posthog.capture(event, props, instant ? { send_instantly: true, transport: "sendBeacon" } : undefined);
+  if (KEY && started) posthog.capture(event, props, instant ? { send_instantly: true, transport: "sendBeacon" } : undefined);
 }
 
 /** Person properties that never change once set, e.g. their share code or who referred them. */
 export function setPersonOnce(props: Record<string, unknown>) {
   start();
-  if (KEY) posthog.setPersonProperties(undefined, props);
+  if (KEY && started) posthog.setPersonProperties(undefined, props);
 }
 
 /**
@@ -51,7 +67,7 @@ export function setPersonOnce(props: Record<string, unknown>) {
  */
 export function identifyUser(user: { id: string; name: string; email: string }) {
   start();
-  if (!KEY) return;
+  if (!KEY || !started) return;
   if (posthog.get_distinct_id() !== user.id) posthog.identify(user.id, { email: user.email, name: user.name });
 }
 
@@ -65,7 +81,7 @@ export function setStatsEnabled(on: boolean) {
     localStorage.setItem("cs.statsOff", String(!on));
   } catch {}
   start();
-  if (!KEY) return;
+  if (!KEY || !started) return;
   if (on) posthog.opt_in_capturing();
   else posthog.opt_out_capturing();
 }

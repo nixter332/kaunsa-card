@@ -80,21 +80,22 @@ describe("who sees what", () => {
 });
 
 describe("landing", () => {
-  it("Try it now comes first; sign-in is the second option", () => {
+  // A new visitor: nothing saved on the phone (a visitor with saved cards goes straight to their app).
+  beforeEach(() => localStorage.removeItem("cs.cards"));
+
+  it("the next step is picking cards; sign-in is a small secondary link", () => {
     render(<Landing />);
-    const buttons = screen.getAllByRole("button").map((b) => b.textContent?.trim());
-    const tryAt = buttons.indexOf("Try it now");
-    expect(tryAt).toBeGreaterThanOrEqual(0);
-    expect(buttons.findIndex((b) => /sign in with google/i.test(b ?? ""))).toBeGreaterThan(tryAt);
-    expect(screen.getByRole("button", { name: "Try it now" }).className).toMatch(/primary/);
+    expect(screen.getByRole("button", { name: "Pick your cards" }).className).toMatch(/primary/);
+    expect(screen.getByRole("button", { name: /^sign in$/i }).className).not.toMatch(/primary/);
+    expect(screen.queryByRole("button", { name: /try it now/i })).toBeNull();
   });
 
-  it("Try it now starts a guest and records who shared the link", async () => {
+  it("picking cards starts a guest and records who shared the link", async () => {
     window.history.replaceState(null, "", "/?ref=abc123xy&utm_source=share");
     render(<Landing />);
-    expect(props("signin_viewed")[0]).toMatchObject({ ref: "abc123xy", utm_source: "share" });
-    fireEvent.click(screen.getByRole("button", { name: "Try it now" }));
-    expect(props("guest_started")[0]).toMatchObject({ ref: "abc123xy", utm_source: "share" });
+    expect(props("signin_viewed")[0]).toMatchObject({ ref: "abc123xy", utm_source: "share", landing: "first_answer" });
+    fireEvent.click(screen.getByRole("button", { name: "Pick your cards" }));
+    expect(props("guest_started")[0]).toMatchObject({ ref: "abc123xy", from: "first_answer" });
     await waitFor(() => expect(actions.startGuest).toHaveBeenCalled());
   });
 
@@ -103,9 +104,9 @@ describe("landing", () => {
     render(<Landing />);
     expect(screen.queryByText(/open this in/i)).toBeNull();
     expect(sent("inapp_browser_seen")).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: /sign in with google/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
     expect(screen.getByText(/to sign in, open this in safari/i)).toBeTruthy();
-    expect(props("inapp_browser_seen")[0]).toMatchObject({ app: "LinkedIn", source: "landing" });
+    expect(props("inapp_browser_seen")[0]).toMatchObject({ app: "LinkedIn", source: "first_answer" });
     await new Promise((r) => setTimeout(r, 20));
     expect(actions.signInWithGoogle).not.toHaveBeenCalled();
     expect(sent("signin_clicked")).toHaveLength(0);
@@ -113,8 +114,8 @@ describe("landing", () => {
 
   it("in a normal browser Sign in goes to Google", async () => {
     render(<Landing />);
-    fireEvent.click(screen.getByRole("button", { name: /sign in with google/i }));
-    expect(props("signin_clicked")[0]).toMatchObject({ source: "landing" });
+    fireEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
+    expect(props("signin_clicked")[0]).toMatchObject({ source: "first_answer" });
     await waitFor(() => expect(actions.signInWithGoogle).toHaveBeenCalled());
   });
 });
