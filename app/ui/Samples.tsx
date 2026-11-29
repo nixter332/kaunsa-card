@@ -1,5 +1,5 @@
 "use client";
-// Sample answers on the sign-in screen, so people see what they'd get before signing in.
+// More sample answers below the fold of the first screen.
 // Worked out by the same rules engine with three popular cards; no AI, nothing saved or sent.
 import { useState } from "react";
 import { capture } from "@/lib/analytics";
@@ -42,7 +42,7 @@ export function Samples({ samples, cardsLabel }: { samples: Sample[]; cardsLabel
           </p>
         ))}
       </div>
-      <p className="fine center">Example with {cardsLabel}. Sign in to compare your own cards.</p>
+      <p className="fine center">Example with {cardsLabel}. Pick your cards to compare your own.</p>
     </section>
   );
 }

@@ -76,6 +76,8 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
   const [shopKinds, setShopKinds] = useState<Record<string, ShopKindId>>({});
   // Guests: the one light sign-in prompt, at most once per visit, after a lookup the device couldn't fully read.
   const [signInPrompt, setSignInPrompt] = useState<PromptReason>();
+  // What a new visitor asked on the first screen ("swiggy 500"), answered with their own cards once they've picked them.
+  const [pendingQuery, setPendingQuery] = useState<string>();
   const promptUsed = useRef(false);
 
   useEffect(() => {
@@ -94,7 +96,9 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
     }
     const saved = load<string[]>("cs.cards", []);
     setMyCardIds(saved);
-    setOnboarded(load<boolean>("cs.onboarded", saved.length > 0));
+    // Cards saved before this flag existed count as set up, unless they left the picker mid-way with a question from
+    // the first screen still waiting: then the picker opens again, with their picks kept.
+    setOnboarded(load<boolean>("cs.onboarded", saved.length > 0 && !load<{ text: string } | null>("cs.pendingQuery", null)));
     setLedger(load<LedgerEntry[]>("cs.ledger", []));
     setMet(load<string[]>("cs.conditions", []));
     setRecent(load<string[]>("cs.recent", []));
@@ -103,6 +107,7 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
     setIgnoredLast4(load<string[]>("cs.ignoredLast4", []));
     setHeldAlerts(load<Incoming[]>("cs.heldAlerts", []));
     setShopKinds(load<Record<string, ShopKindId>>("cs.shopKinds", {}));
+    setPendingQuery(load<{ text: string } | null>("cs.pendingQuery", null)?.text || undefined);
     const t = load<ThemeChoice>("cs.theme", "system");
     setTheme(t);
     applyTheme(t);
@@ -344,9 +349,26 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
       // Shops among those where one of the person's cards has an offer today (shown as a line of its own).
       hint_offers: merchantHints(myCards, l, states, MERCHANTS, 4, offerCtx).filter((h) => h.offer).map((h) => h.merchantId),
     });
+    // The first answer with their own cards after picking them (once per phone): the end of the new-visitor funnel.
+    const awaiting = load<{ at: number; fromLanding: boolean } | null>("cs.awaitFirstLookup", null);
+    if (awaiting) {
+      try {
+        localStorage.removeItem("cs.awaitFirstLookup");
+      } catch {}
+      save("cs.firstLookupDone", true);
+      track("first_own_lookup", {
+        source,
+        parser: parsedBy || "tile",
+        from_landing: awaiting.fromLanding && source === "landing",
+        seconds_since_picked: Math.round((Date.now() - awaiting.at) / 1000),
+        cards_held: myCards.length,
+        guest: !user,
+      });
+    }
   }
 
-  async function askText(q: string) {
+  /** `source` is "text" for the box and Recent chips, "landing" for the question carried over from the first screen. */
+  async function askText(q: string, source = "text") {
     // One text lookup at a time: a second tap (Recent chip, Enter, preview) while one is being read would log
     // a second "lookup" and, for unfamiliar text, pay for a second Claude call ("Eatclub 456" fired 4 times, 15 Nov).
     if (asking.current) return;
@@ -361,7 +383,7 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
     if (instant) {
       setRecent(nextRecent);
       save("cs.recent", nextRecent);
-      startLookup(instant, "text", "instant", q);
+      startLookup(instant, source, "instant", q);
       setBusy(false);
       asking.current = false;
       return;
@@ -372,7 +394,7 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
       if (local) {
         setRecent(nextRecent);
         save("cs.recent", nextRecent);
-        startLookup(local, "text", "local", q);
+        startLookup(local, source, "local", q);
         // An amount but no shop we know ("Eatclub 456"): answered at each card's everyday rate.
         if (!local.merchant && local.category === "other") offerSignIn("unknown_shop");
       } else {
@@ -396,11 +418,11 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
         track("amount_missing", { query: q.slice(0, 80), merchant: data.lookup.merchant, category: data.lookup.category });
         return;
       }
-      startLookup(data.lookup, "text", data.parser, q);
+      startLookup(data.lookup, source, data.parser, q);
     } catch (e) {
       const local = localParse(q);
       if (local) {
-        startLookup(local, "text", "local", q);
+        startLookup(local, source, "local", q);
         setRecent(nextRecent);
         save("cs.recent", nextRecent);
       } else setError(e instanceof Error ? e.message : "Add an amount, like “dinner 2400”.");
@@ -508,12 +530,25 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
           onToggle={toggleCard}
           met={met}
           onToggleCondition={toggleCondition}
+          pendingQuery={pendingQuery}
           onDone={() => {
             setOnboarded(true);
             save("cs.onboarded", true);
-            setJustOnboarded(true);
-            setTab("cards");
-            track("onboarded", { cards_held: myCardIds.length, cards: myCardIds });
+            track("onboarded", { cards_held: myCardIds.length, cards: myCardIds, pending_query: Boolean(pendingQuery) });
+            // Count the first answer with their own cards, once per phone (not again after "Show the walkthrough again").
+            if (!load<boolean>("cs.firstLookupDone", false)) save("cs.awaitFirstLookup", { at: Date.now(), fromLanding: Boolean(pendingQuery) });
+            if (pendingQuery) {
+              // They asked something on the first screen: answer it now with their own cards.
+              try {
+                localStorage.removeItem("cs.pendingQuery");
+              } catch {}
+              setPendingQuery(undefined);
+              setTab("pay");
+              void askText(pendingQuery, "landing");
+            } else {
+              setJustOnboarded(true);
+              setTab("cards");
+            }
           }}
         />
       </main>
@@ -671,7 +706,7 @@ export function App({ user, gmailClientId }: { user?: AppUser; gmailClientId?: s
           onDisconnectGmail={disconnectGmail}
           onClear={() => {
             revokeGmail();
-            for (const k of ["cs.cards", "cs.ledger", "cs.conditions", "cs.recent", "cs.onboarded", "cs.advisor", "cs.shareCode", "cs.referredBy", "cs.referralSent", "cs.gmail", "cs.last4", "cs.ignoredLast4", "cs.heldAlerts", "cs.shopKinds"]) localStorage.removeItem(k);
+            for (const k of ["cs.cards", "cs.ledger", "cs.conditions", "cs.recent", "cs.onboarded", "cs.advisor", "cs.shareCode", "cs.referredBy", "cs.referralSent", "cs.gmail", "cs.last4", "cs.ignoredLast4", "cs.heldAlerts", "cs.shopKinds", "cs.pendingQuery", "cs.awaitFirstLookup"]) localStorage.removeItem(k);
             setShopKinds({});
             setGmail({ connected: false, lastSync: 0 });
             setLast4({});

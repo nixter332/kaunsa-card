@@ -45,14 +45,15 @@ Cards and payment history stay in your browser. Without signing in, nothing but 
 
 ## Product decisions
 
+- **An answer before any setup.** After the LinkedIn post, about 10 real visitors scrolled the sample answers and left; 2 tapped "Try it now", 1 added a card, none did a lookup. So the first screen is the question itself: one tap on Swiggy ₹500, Amazon ₹2,000, Petrol ₹1,000 or Flight ₹8,000 shows the best of six popular cards with ₹ back (worked out by the rules engine on the phone), and picking your own cards then answers the same question with them.
 - **Try it first, sign in for more.** Of 9 friends who reached the old sign-in screen (7–24 Nov), only 5 signed in, and the in-app browsers of WhatsApp and LinkedIn, where launch links open, block Google sign-in. So "Try it now" opens the whole app with no account: cards, answers, offers, the playbook and the Advisor, all on the phone. Guests' typing is read on the device only, so they cost nothing. Signing in adds AI reading of free text (kept per account, rate-limited), and the app asks for it once, only after a lookup it couldn't fully read.
 - **No bank linking or statement upload.** It would need consolidated statements across banks; logging "I paid with this card" answers "is my cap used up?" well enough to test whether people come back.
 - **Model only what the bank states.** Rounding and whole-₹100 earning are applied only where the bank's terms say so. Where a document is ambiguous, the app stays as is and the gap is written down rather than guessed.
-- **Instrument before scaling.** PostHog tracks the landing → try it or sign in → onboarding → lookup → logged-payment funnel (a guest who signs in later keeps one history), answer trust (thumbs, "this looks wrong", edits to a misread lookup, "Where's this from?" opens), sharing and retention.
+- **Instrument before scaling.** PostHog tracks the first screen (chip or typed question → popular answer → pick cards → first own lookup) → logged-payment funnel (a guest who signs in later keeps one history), answer trust (thumbs, "this looks wrong", edits to a misread lookup, "Where's this from?" opens), sharing and retention.
 
 ## Coverage
 
-35 cards from 10 issuers (HDFC, SBI, Axis, ICICI, HSBC, IndusInd, Amex, IDFC FIRST, Federal/Scapia and Kiwi partners), 53 merchants, and bank offers refreshed monthly. Each card's sources, notes and known gaps are in `data/cards.json`; open gaps are listed in `CLAUDE.md`.
+35 cards from 10 issuers (HDFC, SBI, Axis, ICICI, HSBC, IndusInd, Amex, IDFC FIRST, Federal/Scapia and Kiwi partners), 54 merchants, and bank offers refreshed monthly. Each card's sources, notes and known gaps are in `data/cards.json`; open gaps are listed in `CLAUDE.md`.
 
 ## How it works
 
