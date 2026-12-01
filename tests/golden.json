@@ -1144,15 +1144,15 @@
     "key": "icici-hpcl-super-saver|hpcl|1000|card|offline",
     "label": "ICICI HPCL Super Saver: HPCL fuel station ₹1,000",
     "cardId": "icici-hpcl-super-saver",
-    "valueInr": 40,
-    "rule": "4% cashback on fuel at HPCL pumps (cap ₹200/month)"
+    "valueInr": 10,
+    "rule": "4% cashback on fuel at HPCL pumps / HP Pay (cap ₹200/month)"
   },
   {
     "key": "icici-hpcl-super-saver|hpcl|50000|card|offline",
     "label": "ICICI HPCL Super Saver: HPCL fuel station ₹50,000",
     "cardId": "icici-hpcl-super-saver",
-    "valueInr": 200,
-    "rule": "4% cashback on fuel at HPCL pumps (cap ₹200/month)"
+    "valueInr": 50,
+    "rule": "4% cashback on fuel at HPCL pumps / HP Pay (cap ₹200/month)"
   },
   {
     "key": "icici-hpcl-super-saver|other|1000|card|offline",
