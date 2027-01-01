@@ -1,125 +1,5 @@
 [
   {
-    "id": "axis-sonyliv-20off-2026-11",
-    "title": "Axis × Sony LIV 20% off",
-    "kind": "bank_offer",
-    "issuer": "Axis Bank",
-    "merchants": [
-      "sonyliv"
-    ],
-    "discount": {
-      "type": "percent",
-      "value": 0.2
-    },
-    "validTo": "2026-12-31",
-    "code": "INS25",
-    "conditions": "1-month and 12-month plans, bought via brands.adneto.in/sonyliv",
-    "source": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-sonyliv-offer-on-axis-bank-cards.pdf",
-    "lastVerified": "2026-11-09"
-  },
-  {
-    "id": "axis-easemytrip-emi-2026-11",
-    "title": "Axis × EaseMyTrip (EMI)",
-    "kind": "bank_offer",
-    "issuer": "Axis Bank",
-    "merchants": [
-      "easemytrip"
-    ],
-    "discount": {
-      "type": "percent",
-      "value": 0.15,
-      "max": 6000
-    },
-    "validTo": "2026-11-30",
-    "payment": "emi",
-    "conditions": "Credit card EMI transactions only",
-    "source": "https://www.axisbank.com/grab-deals/online-offers?bankingchannel=Credit-Card",
-    "lastVerified": "2026-11-08"
-  },
-  {
-    "id": "axis-ixigo-emi-2026-11",
-    "title": "Axis × ixigo (EMI)",
-    "kind": "bank_offer",
-    "issuer": "Axis Bank",
-    "merchants": [
-      "ixigo"
-    ],
-    "discount": {
-      "type": "percent",
-      "value": 0.12,
-      "max": 1200
-    },
-    "validTo": "2026-11-30",
-    "payment": "emi",
-    "conditions": "Credit card EMI transactions only",
-    "source": "https://www.axisbank.com/grab-deals/online-offers?bankingchannel=Credit-Card",
-    "lastVerified": "2026-11-08"
-  },
-  {
-    "id": "axis-amazon-emi-2026-11",
-    "title": "Axis × Amazon (EMI)",
-    "kind": "bank_offer",
-    "issuer": "Axis Bank",
-    "merchants": [
-      "amazon"
-    ],
-    "discount": {
-      "type": "percent",
-      "value": 0.1,
-      "max": 1250
-    },
-    "validTo": "2026-11-30",
-    "payment": "emi",
-    "conditions": "Credit card EMI transactions only",
-    "source": "https://www.axisbank.com/grab-deals/online-offers?bankingchannel=Credit-Card",
-    "lastVerified": "2026-11-08"
-  },
-  {
-    "id": "hsbc-bookmyshow-saturday-bogo-2026-11",
-    "title": "HSBC × BookMyShow Saturday buy 1 get 1",
-    "kind": "bank_offer",
-    "issuer": "HSBC",
-    "merchants": [
-      "bookmyshow"
-    ],
-    "categories": [
-      "movies"
-    ],
-    "discount": {
-      "type": "percent",
-      "value": 0.5,
-      "max": 250
-    },
-    "validFrom": "2026-07-01",
-    "validTo": "2026-12-31",
-    "days": [
-      "sat"
-    ],
-    "usesPerMonth": 1,
-    "conditions": "Buy 1 get 1; book 2+ tickets on a Saturday in the BookMyShow app (show can be any day); document says 'select' HSBC cards without naming them; first 2,000 bookings each Saturday.",
-    "source": "https://www.hsbc.co.in/credit-cards/offers/bookmyshow-saturday/",
-    "lastVerified": "2026-11-08"
-  },
-  {
-    "id": "indusind-blinkit-2026-11",
-    "title": "IndusInd × Blinkit 10% off",
-    "kind": "bank_offer",
-    "issuer": "IndusInd Bank",
-    "merchants": [
-      "blinkit"
-    ],
-    "discount": {
-      "type": "percent",
-      "value": 0.1,
-      "max": 300
-    },
-    "validTo": "2026-11-11",
-    "code": "INDUS150 | INDUS300",
-    "conditions": "Use code INDUS150 or INDUS300; minimum order value not stated on the page",
-    "source": "https://www.indusind.bank.in/in/en/personal/offers/indusInd-bank-credit-card-offers.html",
-    "lastVerified": "2026-11-08"
-  },
-  {
     "id": "tiger-bookmyshow-free-ticket",
     "title": "BookMyShow free movie ticket",
     "kind": "card_perk",
@@ -233,29 +113,6 @@
     "lastVerified": "2026-11-08"
   },
   {
-    "id": "indusind-goibibo-flights-emi-2026-11",
-    "title": "IndusInd × Goibibo domestic flights (No-Cost EMI)",
-    "kind": "bank_offer",
-    "issuer": "IndusInd Bank",
-    "merchants": [
-      "goibibo"
-    ],
-    "discount": {
-      "type": "percent",
-      "value": 0.15,
-      "max": 1800
-    },
-    "minTxn": 5000,
-    "validFrom": "2026-11-01",
-    "validTo": "2026-11-30",
-    "usesPerMonth": 1,
-    "payment": "emi",
-    "code": "GOINDUSEMI",
-    "conditions": "Domestic flights on 3/6 month no-cost EMI only; hotels, international and holidays differ; not on multi-city; corporate cards excluded",
-    "source": "https://www.goibibo.com/gi-promos/indusind-emi",
-    "lastVerified": "2026-11-08"
-  },
-  {
     "id": "eternal-sbi-district-bogo",
     "title": "Eternal SBI × District movies",
     "kind": "card_perk",
@@ -278,5 +135,28 @@
     "conditions": "Buy 1 get 1 on the District app; book 2+ tickets in one go",
     "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-SBI-Card-T-and-C-Booklet.pdf",
     "lastVerified": "2026-11-12"
+  },
+  {
+    "id": "indusind-goibibo-domestic-flights-emi-2027-01",
+    "title": "IndusInd × Goibibo domestic flights (No-Cost EMI)",
+    "kind": "bank_offer",
+    "issuer": "IndusInd Bank",
+    "merchants": [
+      "goibibo"
+    ],
+    "discount": {
+      "type": "percent",
+      "value": 0.15,
+      "max": 1800
+    },
+    "minTxn": 5000,
+    "validFrom": "2027-01-01",
+    "validTo": "2027-03-31",
+    "usesPerMonth": 1,
+    "payment": "emi",
+    "code": "GOINDUSEMI",
+    "conditions": "Domestic flights on 3/6-month no-cost EMI only; hotels, international and holidays differ; not for corporate cards; 1 booking per card per category per month",
+    "source": "https://www.goibibo.com/gi-promos/indusind-emi",
+    "lastVerified": "2027-01-01"
   }
 ]

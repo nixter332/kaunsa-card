@@ -578,14 +578,14 @@
     "label": "BPCL SBI Card OCTANE: BPCL fuel station ₹1,000",
     "cardId": "bpcl-sbi-octane",
     "valueInr": 62.5,
-    "rule": "25X RP on BPCL fuel & lubricants"
+    "rule": "25X RP on BPCL fuel & lubricants (and Bharat Gas on website/app)"
   },
   {
     "key": "bpcl-sbi-octane|bpcl|50000|card|offline",
     "label": "BPCL SBI Card OCTANE: BPCL fuel station ₹50,000",
     "cardId": "bpcl-sbi-octane",
     "valueInr": 625,
-    "rule": "25X RP on BPCL fuel & lubricants"
+    "rule": "25X RP on BPCL fuel & lubricants (and Bharat Gas on website/app)"
   },
   {
     "key": "bpcl-sbi-octane|dining|1000|card|online",
@@ -1144,14 +1144,14 @@
     "key": "icici-hpcl-super-saver|hpcl|1000|card|offline",
     "label": "ICICI HPCL Super Saver: HPCL fuel station ₹1,000",
     "cardId": "icici-hpcl-super-saver",
-    "valueInr": 40,
+    "valueInr": 10,
     "rule": "4% cashback on fuel at HPCL pumps (cap ₹200/month)"
   },
   {
     "key": "icici-hpcl-super-saver|hpcl|50000|card|offline",
     "label": "ICICI HPCL Super Saver: HPCL fuel station ₹50,000",
     "cardId": "icici-hpcl-super-saver",
-    "valueInr": 200,
+    "valueInr": 50,
     "rule": "4% cashback on fuel at HPCL pumps (cap ₹200/month)"
   },
   {

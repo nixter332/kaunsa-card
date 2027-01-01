@@ -299,7 +299,8 @@
       "kind": "cashback",
       "unitName": "₹",
       "inrPerUnit": 1,
-      "inrPerUnitNote": "Cashback is credited to the card account and adjusted against the amount payable."
+      "inrPerUnitNote": "Cashback is credited to the card account and adjusted against the amount payable.",
+      "valueStated": true
     },
     "base": {
       "rate": 0.015
@@ -325,10 +326,11 @@
           "myntra"
         ],
         "capId": "ten",
+        "note": "10% is capped at ₹1,200 cashback per month.",
         "evidence": {
-          "quote": "10% cashback*, up to INR1,200 a month, on all dining, food delivery, grocery, shopping and utility spends ... Shopping spends on Amazon, Flipkart & Myntra merchants continue to earn 1.5% cashback, but will be excluded from the 10% cashback category",
-          "source": "C:\\Users\\lenovo\\Downloads\\live-plus-credit-card-services-guide.pdf",
-          "checked": "2026-11-09"
+          "quote": "10% accelerated cashback, up to INR1,200 a month, on all dining, food delivery, grocery, shopping[@live-plus-cashback-category-clarification] and utility spends",
+          "source": "https://hsbc.co.in/credit-cards/products/live-plus",
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -354,30 +356,28 @@
       "merchants": []
     },
     "notes": [
-      "Base: 1.5% unlimited cashback on 'most other spends'. The document says the 10% category has a ₹1,200/month cap but does not say what spend above the cap earns. Overflow is set to 'none'; it may in fact earn the 1.5% base.",
-      "Shopping spends on Amazon, Flipkart and Myntra earn 1.5% and are excluded from the 10% category. This is encoded as excludeMerchants on the 10% rule.",
-      "The 'shopping' category is mapped to online_shopping, apparel and electronics. This mapping is kept from the existing record, and the MCC table (page 22) lists many general shopping MCCs. MCC 4814 is listed as 'Utilities' with 10%, so telecom was added to the 10% rule.",
-      "The cashback MCC table (pages 22-24) lists the following as 0% cashback. Education and Government, Rent, Insurance, Jewellery and Antique Items, Fuel Related, and E-Wallets map to the exclusion categories: education, government, rent, insurance, jewellery, fuel, wallet_load. Fuel and wallet_load were already in the current record and are confirmed by the document.",
-      "The 0% cashback table also lists categories with no matching enum: Business to Business, Financial Institutions, Money Order and Wire Transfer, Gambling, Hospitals, Charity, Quasi Cash, Security Broker Services, Wholesale Clubs, Collection Agencies, Local Bus Transportation, and Tolls and Bridge Fees. These are not represented.",
-      "Cashback is credited solely on MCC categorisation, and the bank's classification decision is final. Instant EMI (IEMI) transactions earn no cashback. Cashback on reversed or cancelled transactions is recovered.",
-      "Conflicting statements on international spends. Pages 2 and 4 say 1.5% cashback will no longer be earned on international spends (forex markup 1.99%). Page 53 says 'International spends both online and POS will be eligible for Cashback.' Neither is encoded as a rule.",
-      "Cashback is credited within 45 days of the statement date. Terms are subject to change with 30 days' notice. Annual fee ₹999 is reversed on spends above ₹2,00,000 per year. These are not representable."
+      "Document states 10% cashback up to INR1,200 a month on dining, food delivery, grocery, shopping and utility spends, and 1.5% unlimited cashback on most other spends (base 1.5%).",
+      "The document doesn't say what happens to 10%-category spend beyond the ₹1,200 cap; overflow kept as 'none' per the existing record (the example table only says 'capped at INR 1200 per month'). Overflow may actually earn the 1.5% base.",
+      "The Amazon/Flipkart/Myntra merchant exclusion from the 10% category and the mapping of 'shopping' to online_shopping/apparel/electronics and 'utility' to utilities/telecom come from the existing record (services guide). This page only has footnote markers, not the footnote text, so they are kept and not confirmed here.",
+      "The example table shows fuel earns 0%, which confirms the fuel exclusion. Hotel, entertainment and medicine earn 1.5%.",
+      "The other exclusions (wallet_load, education, government, rent, insurance, jewellery) are KEPT: not covered by document. The page only says 'exclusions apply' to the 1.5% cashback, via a footnote whose text isn't included.",
+      "Network not stated explicitly (page mentions Visa Infinite benefits), so omitted. Welcome benefits, a ₹250 fuel cashback offer, lounge access, and fees (joining and annual fee ₹999, waived on ₹2,00,000 annual spend) are not earn rates and are not modelled."
     ],
     "sources": [
       {
-        "label": "Extracted from issuer document",
-        "url": "C:\\Users\\lenovo\\Downloads\\live-plus-credit-card-services-guide.pdf"
+        "label": "Issuer document (read by the rules agent)",
+        "url": "https://hsbc.co.in/credit-cards/products/live-plus"
       },
       {
-        "label": "HSBC India: Live+ product page",
-        "url": "https://hsbc.co.in/credit-cards/products/live-plus"
+        "label": "Extracted from issuer document",
+        "url": "C:\\Users\\lenovo\\Downloads\\live-plus-credit-card-services-guide.pdf"
       },
       {
         "label": "TechnoFino: HSBC communication on the July 2026 change (secondary)",
         "url": "https://technofino.in/community/posts/1238438/"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2027-01-01",
     "confidence": "medium"
   },
   {
@@ -390,8 +390,8 @@
       "kind": "points",
       "unitName": "Reward Point",
       "inrPerUnit": 0.4,
-      "inrPerUnitNote": "1 Reward Point = ₹0.40 as cash credit (also ₹0.40 via Indusmoments vouchers). 4 Reward Points = 1 KrisFlyer Mile.",
-      "valueBasis": "as cash credit",
+      "inrPerUnitNote": "Document states 1 Reward Point = ₹0.40 (cash credit). 4 RP = 1 KrisFlyer mile. Vouchers via IndusMoments also at ₹0.40.",
+      "valueBasis": "as cash credit against card outstanding (₹0.40)",
       "valueStated": true
     },
     "base": {
@@ -429,19 +429,17 @@
       "merchants": []
     },
     "notes": [
-      "Base earn is 1 Reward Point per ₹100 (0.01 per ₹1). The 'Magnificent Rewards Program' multiplies this by 1x, 2x, 4x and 6x as spend rises within the card anniversary year. The slabs are up to ₹1,00,000; ₹1,00,001-2,50,000; ₹2,50,001-5,00,000; and above ₹5,00,000. Only incremental spend in each slab gets the higher multiplier. The tiers match the existing record and are kept unchanged.",
-      "The tier thresholds are measured over the card Anniversary Year, not a calendar year or month. The schema can't express that, so it is noted here.",
-      "The document says accelerated reward points are not accrued on select MCC categories: fuel, utility bill payments, insurance premium, government services, educational institutes, real estate and rental payments. It separately says fuel transactions earn no reward points at all. For the other categories it only says 'accelerated' points are excluded, so they may still earn the base 1 RP per ₹100. I listed all of them as exclusions, but this is ambiguous.",
-      "'Real estate' has no matching category in the schema enum, so it is not listed in the exclusions. Rental payments are mapped to 'rent'.",
-      "The document says reward points allowed for cash redemption are capped at 5000 per calendar month, effective 1 Sep 2024. This is a redemption cap, not an earning cap, so no cap is recorded. It also says earnable points are capped at the credit limit, which is not representable.",
-      "No category- or merchant-specific earn rates are stated, so the rules list stays empty. The existing record had no rules to keep.",
-      "Non-reward benefits are not modelled: 1% fuel surcharge waiver on fuel transactions of ₹400-4000, forex markup of 1.5%, lounge access, golf, and a BookMyShow ticket of up to ₹500 every 6 months.",
-      "The document does not state the card network, so network is omitted. It also does not state UPI support, so upi is omitted.",
-      "Redemption to Club Vistara and InterMiles is stated as discontinued."
+      "Base earn is 1 Reward Point per ₹100 (0.01/₹). The Magnificent Rewards multiplier applies to incremental spend within each card anniversary-year slab: up to ₹1,00,000 = 1x; ₹1,00,001–2,50,000 = 2x; ₹2,50,001–5,00,000 = 4x; above ₹5,00,000 = 6x (up to 6 RP per ₹100). Tier rates match the current record; tier upTo values are cumulative anniversary-year spend in ₹.",
+      "Document states accelerated reward points are not accrued on select MCCs: fuel, utility bill payments, insurance premium, government services, educational institutes, real estate and rental payments. 'Fuel transactions will not accrue any reward points.' It is ambiguous whether the other excluded categories still earn the base 1 RP/₹100 or nothing; they are listed as exclusions as in the current record.",
+      "'Real Estate' is not in the category enum and was not mapped; 'rental payments' mapped to rent.",
+      "No category- or merchant-specific bonus rules are stated; rules list is empty (consistent with current record).",
+      "From 1 Sep 2024, max reward points allowed for cash redemption is 5000 per calendar month (a redemption limit, not an earn cap; not represented).",
+      "Non-earn benefits (lounge access, golf, BookMyShow ticket, 1.5% forex markup, 1% fuel surcharge waiver on ₹400–4000 fuel transactions) are not representable as earn rules.",
+      "Network is not stated in the document; omitted. The document states a cap on points earned up to the credit limit, which is not representable as a cap."
     ],
     "sources": [
       {
-        "label": "Extracted from issuer document",
+        "label": "Issuer document (read by the rules agent)",
         "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html"
       },
       {
@@ -449,8 +447,8 @@
         "url": "https://cardinsider.com/fintech-cards/indusind-bank-tiger-credit-card/"
       }
     ],
-    "lastVerified": "2026-11-07",
-    "confidence": "medium"
+    "lastVerified": "2027-01-01",
+    "confidence": "high"
   },
   {
     "id": "scapia-visa",
@@ -1437,7 +1435,7 @@
       "kind": "cashback",
       "unitName": "₹",
       "inrPerUnit": 1,
-      "inrPerUnitNote": "Cashback is money credited to the card account.",
+      "inrPerUnitNote": "Cashback is money awarded in the customer's credit card account.",
       "earning": {
         "rounding": "down",
         "evidence": {
@@ -1445,7 +1443,8 @@
           "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf",
           "checked": "2026-11-09"
         }
-      }
+      },
+      "valueStated": true
     },
     "base": {
       "rate": 0.01
@@ -1463,7 +1462,7 @@
         "evidence": {
           "quote": "QR Transactions done on/through the super.money Platform* 3%",
           "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -1483,16 +1482,15 @@
       "merchants": []
     },
     "notes": [
-      "Base rate: 1% on all other qualifying spends, unlimited, on UPI purchases made outside the super.money app and on non-UPI purchases.",
-      "The 3% super.money rate is capped per statement cycle at the total cashback earned from other UPI and non-UPI spends. If that other cashback is under INR 100 and the super.money cashback exceeds INR 100, the super.money cashback is capped at INR 100. This variable, dependent cap can't be expressed as a fixed cap, so no cap is recorded. The cap is not a fixed amount, and the overflow treatment is unclear. Unused amounts are carried as 'surplus' for two statement cycles.",
-      "3% applies only to transactions done through QR code (CC on UPI) on the super.money platform. The terms also say an additional partner VPA ID identifier is needed.",
-      "The website says 3% is for transactions 'via the super.money App', while the PDF says QR transactions on/through the super.money platform. The wording differs slightly, and I used the PDF's more specific wording.",
-      "Spends below INR 100 earn no cashback (recorded as minTxn 100). Cashback is rounded down for each individual transaction.",
-      "No cashback on restricted MCCs. The excluded categories mapped to enums are fuel, jewellery (clock, jewelry, watch and silverware stores), wallet load, insurance, education, government services, rent, utilities and telecom.",
-      "Exclusions not mapped to the enums: repayments, cash withdrawal, financial institutions, gift cards, bridge/road fees and tolls, EMI transactions, and purchases converted to EMI post facto.",
-      "Fuel surcharge waiver is not an earn rate: 1% on UPI fuel transactions and 0.989% on non-UPI, for transactions of INR 400–4000, with a maximum benefit of INR 400 per statement cycle. It is not modelled as a rule.",
-      "The website says the T&Cs will be updated w.e.f. 1 January 2026 and again w.e.f. 28 August 2026, but it gives no details of the changes. The provided PDF terms are used. Later revised terms were not provided, so they could change these rates.",
-      "Cashback is credited about 3 days before the statement date of the next billing cycle. It is forfeited on cancellation, default or breach."
+      "The 3% super.money rate is capped at the total cashback earned on other UPI and non-UPI spends in the same statement cycle. If that other cashback is under ₹100, the 3% cashback is capped at ₹100. This cap varies with other spends, so it can't be a fixed cap amount. It is described in the rule note and not in caps[]. The document says the excess is carried forward as 'Surplus' for two statement cycles. This is not modelled.",
+      "The 1% base applies to all other eligible UPI spends (outside the super.money app) and non-UPI spends. It is unlimited.",
+      "Minimum spend: spends below ₹100 earn no cashback (minTxn 100).",
+      "Cashback is rounded down for each individual transaction.",
+      "Excluded categories mapped: fuel, jewellery (clock, jewelry, watch and silverware stores), wallet load, insurance, education, government services, rent, utility services, telecom. The document also excludes these, which have no matching category enum: repayments, cash withdrawal, financial institutions, gift cards, bridge/road fees and tolls, EMI transactions and purchases converted to EMI post facto. 'Restricted MCCs' are also excluded, but no list of MCCs is given.",
+      "Fuel surcharge waiver (separate from cashback): 1% on UPI fuel transactions and 0.989% on non-UPI/offline fuel transactions. It applies only to transactions of ₹400 to ₹4,000, up to ₹400 per statement cycle. The waiver is not modelled as an earn rule.",
+      "The document says cashback is money credited to the card account, so cashback is valued at ₹1 per unit.",
+      "The Axis web page says the terms will be updated w.e.f. 28 Aug 2026 and also mentions 1 Jan 2026. The updated terms are not included. The web page matches the PDF terms on the 3%/1% rates and the cap, so the PDF terms are used.",
+      "The existing rule has no conflict with the documents, and its note matches the stated cap. Its evidence source URL and checked date from the current record are not carried over."
     ],
     "sources": [
       {
@@ -1504,8 +1502,8 @@
         "url": "https://www.axis.bank.in/cards/credit-card/supermoney-credit-card"
       }
     ],
-    "lastVerified": "2026-11-07",
-    "confidence": "medium",
+    "lastVerified": "2027-01-01",
+    "confidence": "high",
     "minTxn": 100
   },
   {
@@ -1863,7 +1861,7 @@
       "kind": "points",
       "unitName": "Reward Point",
       "inrPerUnit": 0.5,
-      "inrPerUnitNote": "Document states 1 RP = ₹0.50 on flights and hotel bookings (SmartBuy); Gold Catalogue ₹0.65, products/vouchers up to ₹0.35, statement balance ₹0.15 (website) or ₹0.20 (Smartbuy section).",
+      "inrPerUnitNote": "Redemption values per the bank's table: Exclusive Gold Catalogue ₹0.65, flights and hotel bookings ₹0.50, products and vouchers up to ₹0.35, statement balance ₹0.20 (the page also says ₹0.15 in another section). ₹0.50 is used as the flights and hotels value.",
       "valueBasis": "for flights and hotels on SmartBuy (₹0.20 as statement credit)",
       "valueStated": true
     },
@@ -1886,14 +1884,16 @@
       "merchants": []
     },
     "notes": [
-      "Base rate: 5 Reward Points per ₹200 on eligible spends (effective 15 May 2026), i.e. 0.025 points per ₹1. This is stated in the revision letter and on the product page. The older calculator text of '4RPs on daily and retail spends' is superseded by the newer letter.",
-      "The cap is 'maximum reward points that can be earned in a statement cycle is 50,000'. I mapped the statement cycle to a month. The document does not say what happens beyond the cap, so overflow is 'none'.",
-      "The page says '5X Reward Points on spends at Myntra, Nykaa, Reliance Digital and more!' but gives no numeric rate or cap for it. It is unclear whether 5X is relative to the base rate. I left it out rather than guess. Reliance Digital is not in the merchant enum.",
-      "SmartBuy 'up to 10X' on hotel and flight bookings and '5X on Instant Vouchers' are mentioned without exact rates or caps, so I did not add them.",
-      "The document does not define 'eligible categories' or list excluded categories or merchants, so no exclusions were set.",
-      "Network (Visa) and UPI support are not stated in the documents, so I omitted them.",
-      "Not representable as earn rules: Boarding Edge (2 benefits per calendar quarter), lounge access (3 domestic visits per quarter on ₹60,000 spend in the preceding quarter, from 1 July 2026), 6 international Priority Pass visits per year, milestone vouchers, a Global Value Program with 1% cashback on international (non-INR) spends (up to ₹1,000 per cycle), a DCC markup of 1.75% from 15 May 2026, a ₹199 reissuance fee and a ₹2,500 annual fee. The website's 2% foreign currency markup is older than the 15 May 2026 DCC revision for INR transactions.",
-      "Redemption caps: up to 70% of a booking value can be redeemed with points on flights, hotels and experiences, and 50,000 points per month on statement balance and SmartBuy flight/hotel redemptions."
+      "Base rate: 5 Reward Points per ₹200 on eligible spends (0.025 points per ₹1), effective 15 May 2026, per the bank's letter. The product page says the same for retail spends. This confirms the current base rate.",
+      "The product page calculator still shows '4RPs on daily and retail spends'. The 15 May 2026 letter is the more recent source, so 5 per ₹200 is used.",
+      "The cap is stated as 'maximum reward points that can be earned in a statement cycle for Regalia Gold is 50,000'. It is kept as a monthly cap. The document doesn't say what happens to spend above the cap, so overflow is 'none'.",
+      "The page says '5X Reward Points on spends at Myntra, Nykaa, Reliance Digital and more' but gives no rate in points per ₹. It is unclear whether 5X means 5 times the base rate. No merchant rule was added because I won't guess the rate. The full brand list isn't given either.",
+      "The page says SmartBuy gives 'Upto 10X rewards on Hotels and Flight bookings', '5X rewards on Instant Vouchers' and 'Up to 10X' on some brands. No absolute rates are given, so these are not modelled.",
+      "The documents say 'eligible categories' or 'eligible spends' but don't list the exclusions. No exclusions were added.",
+      "Statement-balance redemption is stated as ₹0.20 in one place and ₹0.15 in another. The document also says redemption against statement balance is capped at 50,000 points per month. Flights and hotels redemption via SmartBuy is also capped at 50,000 points per month, and up to 70% of a travel booking can be redeemed with points.",
+      "The Global Value Program is a separate paid program (₹199 + GST). It gives 1% cashback on international (non-INR) transactions, up to ₹1,000 per statement cycle. It is not modelled as a base or rule rate.",
+      "Not earn rates, so not modelled: lounge access (3 domestic visits per quarter on ₹60,000 spend in the preceding quarter, 6 international visits per year), Boarding Edge, spend milestones (₹5,000 flight vouchers at ₹5 lakh and ₹7.5 lakh, ₹1,500 Myntra/Nykaa vouchers on ₹1.5 lakh quarterly spend), the DCC markup revised to 1.75% in the letter (the page still says 2%), the ₹199 reissuance fee, and the ₹2,500 joining fee.",
+      "Network and UPI usage are not stated in the documents, so they are omitted."
     ],
     "sources": [
       {
@@ -1905,7 +1905,7 @@
         "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2027-01-01",
     "confidence": "medium"
   },
   {
@@ -1932,12 +1932,14 @@
       "merchants": []
     },
     "notes": [
-      "Base rate comes from the page text 'Earn Points on every ₹100 spend 4 On International Spend 2 On Domestic Spend'. That is 2 points per ₹100 on domestic spend, so rate = 0.02. The page covers several ICICI RuPay variants. The block holding this text sits beside Coral-specific benefits (4 lounge visits a quarter, INOX offer, HPCL fuel waiver). I assumed it applies to Coral, so confidence is medium.",
-      "International spend earns 4 points per ₹100 (0.04). I left it out because a rule with no merchants or categories can't be limited to international spend in this schema. It is stated here only.",
-      "The FAQ says UPI spends earn reward points as per the card's reward structure, so UPI spend earns the same base rate. No separate UPI rate is stated.",
-      "The document doesn't state the rupee value of a reward point, so I omitted the reward object. The ₹0.25 value in the metadata is not confirmed by the document.",
-      "No caps, minimum transaction amounts, or category/merchant exclusions for earning are stated. The page says UPI use is blocked for restricted merchant categories (P2P, cash withdrawal, lending, IPO, mutual funds, foreign inward remittance). Those are payment restrictions, not reward exclusions, so I did not map them.",
-      "Non-reward benefits stated but not represented: 1% fuel surcharge waiver at HPCL, BookMyShow offers, 25% off up to ₹150 on INOX tickets, a ₹2 lakh personal accident cover, 4 domestic lounge visits per quarter, and milestone benefits based on annual spend. The page gives no details of the milestone benefits. Fees: ₹500 + GST joining fee and ₹500 + GST annual fee for Coral."
+      "The page covers all ICICI Bank RuPay credit card variants (Sapphiro, Rubyx, Coral, HPCL Super Saver, MakeMyTrip). Its only earn rate is generic: 'Earn Points on every ₹100 spend: 4 on international spend, 2 on domestic spend'. It does not say this is specific to Coral, so the Coral attribution is uncertain.",
+      "Base rate 0.02 points per ₹1 (2 points per ₹100 on domestic spend) matches the existing record. I kept it.",
+      "The 4 points per ₹100 international rate can't be expressed with the available category or channel fields, so I left it out of the rules.",
+      "UPI spends at merchants (P2M) earn reward points under the card variant's reward structure. The page gives no separate UPI rate.",
+      "The page doesn't state the rupee value of a reward point, so I omitted the reward block.",
+      "No caps, merchant exclusions or category exclusions are stated for earning. It says P2P transfers, cash withdrawals, lending platforms, IPO applications and mutual fund investments can't be paid by UPI on this card, but it doesn't say whether they earn points on other rails.",
+      "Non-earn features for Coral: 1% fuel surcharge waiver at HPCL pumps, BookMyShow/INOX offers twice a month (needs ₹25,000 or more spend in the preceding quarter), quarterly domestic lounge access, milestone benefits, and a ₹2 lakh personal accident cover. The page lists joining and annual fees of ₹500 + GST. None of these are earn rules.",
+      "The existing record had no rules, so none were kept."
     ],
     "sources": [
       {
@@ -1945,8 +1947,8 @@
         "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-rupay-card"
       }
     ],
-    "lastVerified": "2026-11-07",
-    "confidence": "medium"
+    "lastVerified": "2027-01-01",
+    "confidence": "low"
   },
   {
     "id": "axis-ace",
@@ -1956,7 +1958,7 @@
     "upi": false,
     "reward": {
       "kind": "cashback",
-      "unitName": "₹",
+      "unitName": "₹ cashback",
       "inrPerUnit": 1,
       "earning": {
         "rounding": "nearest",
@@ -1965,7 +1967,10 @@
           "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/axis-bank-ace-credit-card-tncs.pdf",
           "checked": "2026-11-09"
         }
-      }
+      },
+      "valueStated": true,
+      "inrPerUnitNote": "Cashback is defined as money awarded in the customer's Credit Card account.",
+      "valueBasis": "credited as money in card account"
     },
     "base": {
       "rate": 0.015
@@ -1979,10 +1984,11 @@
           "gpay_bill"
         ],
         "capId": "accelerated-cap",
+        "note": "Only valid when paid with this card on Google Pay for Android users; combined ₹500 cap per statement with the 4% category.",
         "evidence": {
-          "quote": "Cashback on bill payments (electricity, water, gas, LPG and broadband), DTH and mobile recharges through Google Pay* 5% 5%",
-          "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/axis-bank-ace-credit-card-tncs.pdf",
-          "checked": "2026-11-09"
+          "quote": "5% cashback* on Utility bill payments (electricity, internet, gas, and more) &DTH and mobile recharges on google pay",
+          "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+          "checked": "2027-01-01"
         }
       },
       {
@@ -1995,10 +2001,11 @@
           "ola"
         ],
         "capId": "accelerated-cap",
+        "note": "Combined ₹500 cap per statement with the 5% Google Pay bills category.",
         "evidence": {
-          "quote": "Swiggy, Zomato and Ola** 4% 4%",
-          "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/axis-bank-ace-credit-card-tncs.pdf",
-          "checked": "2026-11-09"
+          "quote": "4% cashback* on swiggy, zomato & ola",
+          "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -2026,17 +2033,15 @@
       "merchants": []
     },
     "notes": [
-      "Rates are the ones effective from 20 April 2024 (latest in the T&C: 1.5% base, down from 2%); the earlier 2% rate is superseded.",
-      "Base rate: 1.5% on other eligible spends, unlimited.",
-      "Cap: Rs. 500 per statement, combined for 5% and 4% categories. The statement cycle is monthly, so it is mapped to 'month'. The document does not say what spend above the cap earns. The worked example credits only Rs. 500 for those categories, so overflow is set to 'none'.",
-      "Utilities and telecom (MCC 4814, 4816, 4899, 4900) are excluded on any platform except Google Pay. The Google Pay rule overrides this exclusion.",
-      "Google Pay 5% is valid only for Android users paying with the card on Google Pay. It is a card payment on Google Pay, so 'requires' is not set.",
-      "Swiggy is mapped to swiggy_food only. The document says 'Swiggy' (website and app) without naming Instamart, Dineout or Genie. Accelerated cashback is determined by merchant IDs shared by the merchants.",
-      "Excluded but not mappable to the category enum: EMI transactions (including post-facto conversions), cash advances / financial institutions (MCC 6011, 6012, 6051), payment of outstanding balances, card fees and other charges. Fuel (MCC 5541, 5542, 5983) is excluded and mapped.",
-      "Network and UPI support are not stated in the documents, so they are omitted.",
-      "The website page (Document 2) says T&C will be updated w.e.f. 28 August 2026 but gives no details of the changes. Nothing was changed on that basis. Its stated rates match the T&C: 5% Google Pay bills, 4% Swiggy/Zomato/Ola, 1.5% other.",
-      "The 1% fuel surcharge waiver (Rs. 400-4000 transactions, up to Rs. 500 per statement) is not cashback and is not modelled.",
-      "Per-transaction cashback is rounded to the nearest rupee. This is not modelled."
+      "Rates reflect the table effective 20 April 2024 (1.5% on other eligible merchants, down from 2%); the website also states 5% / 4% / 1.5%, consistent with this.",
+      "The ₹500 cap is per statement (mapped to month) and is combined for the 5% and 4% categories. The document's worked example shows spend beyond the cap earns nothing on those categories (₹500 rather than ₹650), so overflow is 'none'. Base 1.5% is stated as unlimited.",
+      "Utility spends on any platform other than Google Pay (MCC 4814, 4816, 4899, 4900) earn nothing from 20 April 2024, so utilities and telecom are excluded, with the Google Pay bill merchant rule taking precedence.",
+      "Excluded per the document: fuel (MCC 5541, 5542, 5983), jewellery/watch stores (5944), insurance (5960, 6300, 6381), rent (6513), wallet load (6540), education (8211, 8241, 8244, 8249, 8299), government services (9399, 9311, 9222, 9402). Also excluded but not representable: EMI transactions, purchases converted to EMI later, cash advances/financial institutions (6011, 6012, 6051), payment of outstanding balances, card fees and charges.",
+      "Swiggy rule is kept on swiggy_food only; the document only says 'Swiggy' (website and app) and doesn't mention Instamart, Dineout or Genie, so they are not mapped.",
+      "Cashback is rounded to the nearest rupee per transaction. Accelerated cashback depends on merchant IDs shared by the merchants, and the bank isn't liable if a transaction doesn't earn it.",
+      "The website says the T&Cs will be updated w.e.f. 28 August 2026, but the updated terms are not included, so they can't be reflected. It also lists a 1% fuel surcharge waiver (₹400–₹4000, max ₹500 per statement), which isn't cashback and isn't represented.",
+      "Network and UPI usage are not stated in the documents, so they are omitted.",
+      "The document doesn't show the current record's 'checked' date or source object. Evidence is stored as verbatim quotes."
     ],
     "sources": [
       {
@@ -2048,7 +2053,7 @@
         "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2027-01-01",
     "confidence": "high"
   },
   {
@@ -2059,10 +2064,10 @@
     "upi": false,
     "reward": {
       "kind": "points",
-      "unitName": "CashPoints",
+      "unitName": "Reward Points",
       "inrPerUnit": 1,
-      "inrPerUnitNote": "1 CashPoint = ₹1 when redeemed as statement-credit CashBack (₹50 redemption fee, minimum 500 CashPoints). Redemption via SmartBuy flights/hotels/catalogue is only ₹0.30 per CashPoint.",
-      "valueBasis": "as statement credit (₹0.30 on SmartBuy)",
+      "inrPerUnitNote": "Document says CashBack is credited as Reward Points; 1 point = ₹1 against statement balance (min 500 points; redemption capped at 3,000 points per calendar month). SmartBuy flights/hotels and airmiles are ₹0.30 per point.",
+      "valueBasis": "as statement balance credit (₹1 per point)",
       "valueStated": true
     },
     "base": {
@@ -2091,9 +2096,9 @@
         ],
         "capId": "cap-5pct-merchants",
         "evidence": {
-          "quote": "CashBack on Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber & Zomato* 5% 1000",
-          "source": "C:\\Users\\lenovo\\Downloads\\millennia-tnc-20th-jul26.pdf",
-          "checked": "2026-11-09"
+          "quote": "5% CashBack on leading brands - Amazon, Flipkart, Myntra, Tata CLiQ, Swiggy, Zomato, Uber, BookMyShow, Sony LIV and Cult.fit",
+          "source": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -2118,34 +2123,31 @@
         "fuel",
         "rent",
         "government",
-        "wallet_load"
+        "wallet_load",
+        "education"
       ],
       "merchants": []
     },
     "notes": [
-      "Most recent document (published 20 Jul 2026) lists 5% on the 10 merchants and 1% on other spends, each capped at 1000 CashPoints 'per Cycle'. The earlier 25 Apr 2025 documents say 1,000 CashPoints per calendar month for each category; both were mapped to a monthly cap. The two caps are separate (5% category and 1% category each have their own 1,000).",
-      "Spend beyond the caps earns nothing ('Spends beyond the capping of 1,000 shall not be considered for CashPoints posting'), so overflow = none.",
-      "The document says only 'Swiggy'; this was mapped to all four Swiggy enum merchants (food, Instamart, Dineout, Genie). The document doesn't say which Swiggy services qualify.",
-      "5% applies only to non-EMI spends at the 10 online merchants, and only if the merchant TID/MID qualifies. Transactions under MCC 6540 do not get the 5% even at these merchants.",
-      "Uber earns 5% only for transactions under MCC 4121 (travel/commute).",
-      "Conflict on gift/prepaid card loads and vouchers: the 25 Apr 2025 page says 1% eligible on 1% page 3 says not eligible, while the latest (20 Jul 2026) document says gift/prepaid card loads and voucher purchases are considered in 'other spends' (1%). The latest was followed, so they stay in base 1%. Wallet loads (MCC 6540) earn nothing.",
-      "Excluded from all rewards: fuel, rent, government-related transactions, wallet load, EMI (incl. Smart EMI/Dial an EMI, even if preclosed), cash advances, payment of outstanding balances, card fees and charges. EMI, cash advances, balance payments and fees are not in the category enum, so they are only noted here. Renewal membership fee payments get no CashPoints.",
-      "Education payments through third-party apps earn no points (from 1 Sep 2024). Direct payments via college/school websites or POS do earn. Education was not added to category exclusions because the exclusion is only partial.",
-      "SmartBuy/PayZapp transactions get 1% CashPoints (same as base). Smartpay transactions are in the 1% category. Other SmartBuy/PayZapp offers follow their own terms.",
-      "Not represented: Welcome benefit of 1000 CashPoints on paying the joining fee; quarterly milestone voucher (₹1,000 voucher for ₹1 lakh net spend in a calendar quarter); 1% fuel surcharge waiver (min txn ₹400, max txn ₹5,000, max waiver ₹250 per statement cycle); redemption caps and fees; CashPoints expire after 2 years; extra fees on rent, fuel >₹15,000, utilities >₹50,000 and third-party education payments.",
-      "Network and UPI left out because the document doesn't state them."
+      "The document confirms 5% cashback on the ten listed brands and 1% cashback on other spends. The Swiggy rule is mapped to all four Swiggy merchant ids because the document only says 'Swiggy'.",
+      "The monthly caps (1,000 CashPoints each for the 5% rule and the 1% base) are not mentioned in this document. They are kept from the current record; the document neither confirms nor contradicts them.",
+      "The fuel, rent and government exclusions are also kept from the current record, because this document does not cover them. Only the current record's wallet_load exclusion is confirmed here, by 'From 1st September 2024, wallet loading, Easy EMI, and education payments won't earn Reward Points'. The education exclusion is added from that line. Easy EMI has no category in the enum, so it is not represented.",
+      "The fuel exclusion is kept although the document lists a 1% fuel surcharge waiver (min ₹400, max transaction ₹5,000, max waiver ₹250 per statement cycle). That is a waiver, not an earn rate.",
+      "Not representable as rules: milestone benefit (₹1,000 voucher or 1 lounge access on ₹1,00,000 spend per calendar quarter); Global Value Proposition (1% cashback on international transactions up to ₹1,000 per statement cycle, ₹500 bonus points welcome benefit, ₹2,000 travel voucher on ₹1,50,000 international spend per year); up to 10% extra cashback through SmartBuy/PayZapp Shop; 10% additional discount on Swiggy Dineout with code HDFCCARDS; membership fee paid returns equivalent Reward Points.",
+      "The document does not state the network. Reward Points expire after 2 years.",
+      "The page says the 5% applies to 'Online Shopping Benefits' on these brands. No channel restriction is applied because the document does not state one explicitly. The current record's source was a detailed T&C PDF, which this page does not replace."
     ],
     "sources": [
       {
         "label": "Issuer document (read by the rules agent)",
-        "url": "C:\\Users\\lenovo\\Downloads\\millennia-tnc-20th-jul26.pdf"
+        "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card"
       },
       {
-        "label": "Issuer product page (watched for changes)",
-        "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card"
+        "label": "Issuer document (read by the rules agent)",
+        "url": "C:\\Users\\lenovo\\Downloads\\millennia-tnc-20th-jul26.pdf"
       }
     ],
-    "lastVerified": "2026-11-07",
+    "lastVerified": "2027-01-01",
     "confidence": "medium"
   },
   {
@@ -2288,9 +2290,11 @@
     "upi": true,
     "reward": {
       "kind": "cashback",
-      "unitName": "₹",
+      "unitName": "₹ cashback",
       "inrPerUnit": 1,
-      "inrPerUnitNote": "Cashback is credited to the card account in rupees."
+      "inrPerUnitNote": "Cashback is stated in rupees and credited to the card account within 45 days of the statement date; no separate reward points.",
+      "valueStated": true,
+      "valueBasis": "cashback credited to card account (₹1 per ₹1)"
     },
     "base": {
       "rate": 0.01,
@@ -2307,10 +2311,11 @@
           "grocery"
         ],
         "capId": "monthly-cashback-cap",
+        "note": "Shares the ₹400 monthly cashback cap with the 1% base rate; earned by MCC (restaurants, fast food, grocery/supermarkets).",
         "evidence": {
           "quote": "10% cashback on all dining, food delivery and grocery transactions",
           "source": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/rupay-cashback/rupay-cashback-credit-card-services-guide.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -2336,18 +2341,15 @@
       "merchants": []
     },
     "notes": [
-      "Earn rates (10% on dining, food delivery and grocery; 1% on all other eligible spends) share a single cap of ₹400. The website says 'Earn up to INR400 on your spending every month', so the cap period is monthly. The Service Guide only says 'capped at ₹400' with no period.",
-      "The document does not say what spend above the cap earns, so overflow is set to 'none'.",
-      "UPI spends on the card earn cashback on the same basis as other spends, excluding the categories listed. No separate UPI rate is stated.",
-      "Zero-cashback categories mapped: fuel (MCCs 5541, 5983, 5172, 5542, 5552), e-wallets (6540), rent and property-management payments (6513, 7012, 7349), insurance (6300, 5960), jewellery and antiques (5944, 5094, 5932, 5937), education and government (MCCs 9399, 8299, 8220, 8211, 8241, 9311, 8244, 8249, 9222, 9402, 9211, 9405, 9950, 9223, 8351).",
-      "Zero-cashback categories that do not map to the enum, so not listed in exclusions: business-to-business MCCs, gambling (7995), tolls and bridge fees (4784), financial and non-financial institutions (6011, 6010, 6012, 6051), security brokers (6211), collection agencies (7322), charity (8398, 8641), money transfers (4829), wholesale clubs (5300), and lodging (7012, which the document lists under rental-type exclusions).",
-      "MCC 4900 (utilities) appears in the cashback table with a blank cashback type. It is not listed as excluded in the text, so utilities is not added to exclusions.",
-      "Instant EMI (IEMI) transactions earn no cashback or reward points.",
-      "The card has no separate rewards programme or reward points. International spends, online and POS, are eligible for cashback.",
-      "Eligible cashback is credited within 45 days of the statement date, and cashback on reversed or cancelled transactions is recovered.",
-      "Merchant-specific rules are not given: categories are determined solely by MCC, and the bank's classification is final.",
-      "Fees (₹499 joining and annual; annual fee waived at ₹2,00,000 yearly spend), lounge access, welcome offers and the 0% forex mark-up are not reward rules and are not represented.",
-      "The service guide dated 06/25 is a PDF; the website page gives the same rates and excludes nothing further."
+      "Rates and cap confirmed by the Service Guide (06/25) and the product page: 10% on dining, food delivery and grocery; 1% on other eligible spends; cashback across both capped at ₹400. The product page says 'up to INR400 ... every month', so the cap is treated as monthly. The documents don't state what happens beyond the cap, so overflow is 'none'.",
+      "Exclusions (zero cashback by MCC) kept and confirmed: fuel, e-wallets (6540), rent/property management (6513, 7012 lodging, 7349 home improvement), insurance (6300, 5960), jewellery (5944, 5094, 5932, 5937), education & government MCCs. These map to the fuel, wallet_load, rent, insurance, jewellery, education, government categories.",
+      "Stated exclusions with no matching category enum, not represented: business-to-business MCCs, gambling (7995), tolls and bridge fees (4784), financial/non-financial institutions, security brokers (6211), collection agencies (7322), charity (8398, 8641), money transfers (4829), wholesale clubs (5300), professional services (8351). The rent-group MCCs 7012 (lodging) and 7349 (home improvement) are listed in the rental/property bucket, so they are only loosely captured by 'rent'.",
+      "Utilities (MCC 4900) appears in the MCC table with a blank cashback type; the documents don't say whether it earns, so it is not excluded.",
+      "Instant EMI (IEMI) transactions are excluded from cashback, and cashback on reversed or cancelled transactions is recovered. Neither can be represented as a rule.",
+      "Cashback is credited solely on MCC categorisation, and the bank's classification is final. Minimum payment due must be paid on time.",
+      "UPI: the UPI FAQ says UPI spends on the RuPay credit card earn cashback subject to the product's terms and exclusions, so no separate UPI rate is set. International spends (online and POS) are eligible for cashback.",
+      "The product page also mentions a time-limited offer of 5% cashback on international POS transactions, up to ₹15,000 per calendar month, until 31 January 2027 (India residents only). It is a promotion, and there is no enum to express an international-only rate, so it is not modelled.",
+      "The existing record's evidence was a source/date object. It is replaced with a verbatim quote from the Service Guide and product page. No existing rule was contradicted or dropped."
     ],
     "sources": [
       {
@@ -2363,8 +2365,9 @@
         "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/rupay-cashback/rupay-cashback-credit-card-services-guide.pdf"
       }
     ],
-    "lastVerified": "2026-11-07",
-    "confidence": "high"
+    "lastVerified": "2027-01-01",
+    "confidence": "high",
+    "minTxn": 0
   },
   {
     "id": "hdfc-moneyback-plus",
@@ -2438,28 +2441,30 @@
     "upi": false,
     "reward": {
       "kind": "points",
-      "unitName": "Reward Points",
+      "unitName": "Reward Point",
       "inrPerUnit": 0.25,
-      "inrPerUnitNote": "6,000 bonus RP are stated as worth INR 1,500 (₹0.25 per point).",
-      "valueBasis": "the value SBI Card states for its points",
+      "inrPerUnitNote": "Press release states 6,000 Reward Points are worth INR 1,500.",
+      "valueBasis": "based on 6,000 RP worth ₹1,500 welcome benefit",
       "valueStated": true
     },
     "base": {
-      "rate": 0.01
+      "rate": 0.01,
+      "capId": null
     },
     "rules": [
       {
         "id": "bpcl-fuel-25x",
-        "label": "25X RP on BPCL fuel & lubricants",
+        "label": "25X RP on BPCL fuel & lubricants (and Bharat Gas on website/app)",
         "rate": 0.25,
         "merchants": [
           "bpcl"
         ],
         "capId": "bpcl-25x-cap",
+        "note": "Bharat Gas earns 25X only on the website and app; capped at 2,500 RP per billing cycle.",
         "evidence": {
           "quote": "25X Reward Points on every INR 100 spent at BPCL Fuel, Lubricants, and Bharat Gas (Website & App only) (Limited to Max 2500 Reward Points per billing cycle).",
           "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/who-we-are/notices/disclosure-under-regulation-30-press-release-dec.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       },
       {
@@ -2474,7 +2479,7 @@
         "evidence": {
           "quote": "10X Reward Points on every INR 100 spent at Dining, Movies, Grocery and Departmental Stores.",
           "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/who-we-are/notices/disclosure-under-regulation-30-press-release-dec.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -2495,14 +2500,16 @@
       "merchants": []
     },
     "notes": [
-      "Source is a Dec 2020 press release (SBI Card/BPCL launch); the SBI product web page supplied contained only navigation text and no reward terms.",
-      "Base: '1 Reward Point on remaining spends (except Non BPCL fuel and Mobile wallet upload)'. Interpreted as 1 RP per ₹100 (0.01 per ₹1); the document does not explicitly say 'per ₹100' for this line. Non-BPCL fuel and mobile wallet load are therefore excluded (fuel category excluded; BPCL merchant rule still applies).",
-      "25X cap: 'Max 2500 Reward Points per billing cycle', mapped to a monthly cap. The document does not say what spend beyond the cap earns, so overflow is 'none'. The cap is also stated for Bharat Gas spends, which are not representable (see below).",
-      "Bharat Gas (LPG) spends (Website & App only) also earn 25X but Bharat Gas is not in the merchant enum, so it is not mapped. BPCL's In & Out convenience store spends are said to earn 25X in the press text but are not separately mapped; they are not clearly covered by the 'bpcl' merchant rule.",
-      "Departmental Store spends earn 10X but there is no departmental store category in the enum, so only dining, movies and grocery are mapped.",
-      "Not representable: 1% fuel surcharge waiver at BPCL pumps (the press release cites 7.25% value back on BPCL fuel including it); 6,000 bonus RP welcome benefit worth ₹1,500 on joining fee payment; ₹2,000 e-gift voucher milestone on ₹3,00,000 annual spend; annual fee (₹1,499) reversal on ₹2,00,000 annual spend; 4 complimentary domestic lounge visits (max 1 per quarter); ₹1,00,000 fraud liability cover.",
-      "Press release states no minimum transaction threshold for fuel spends.",
-      "Document states the card is on the Visa Signature platform. UPI usage is not stated, so upi is omitted."
+      "Source is the Dec 15, 2020 SBI Card press release; the sbicard.com product page text supplied contains only navigation and no earn rates.",
+      "Rates: 25X = 25 RP per ₹100 (0.25/₹); 10X = 10 RP per ₹100 (0.10/₹); 1 RP per ₹100 on remaining spends (base 0.01).",
+      "Base 1 RP per ₹100 is stated as 'except Non BPCL fuel and Mobile wallet upload', so fuel (non-BPCL) and wallet_load are excluded; the BPCL merchant rule still applies to BPCL fuel.",
+      "Document says 'Departmental Stores' also earn 10X, but there is no departmental store category in the enum; only dining, movies and grocery are mapped.",
+      "Bharat Gas earns 25X only on the website and app; this channel limit can't be expressed per merchant, so it is in the rule note. The 'bpcl' merchant covers BPCL fuel, lubricants and Bharat Gas. BPCL In & Out convenience store spends are also said to earn 25X in the press release body, but it's not listed in the highlights and isn't mapped separately.",
+      "The cap of 2,500 RP per billing cycle is mapped to a monthly period. The document doesn't say what spend above the cap earns, so overflow is 'none'.",
+      "Reward value: 6,000 RP are 'worth INR 1,500', which gives ₹0.25 per point. This matches the press release's 7.25% value back on BPCL fuel (6.25% from 25X plus 1% surcharge waiver).",
+      "1% fuel surcharge waiver at BPCL pumps is a separate benefit, not modeled as an earn rate.",
+      "Other benefits not modeled: 6,000 RP welcome benefit, ₹2,000 e-gift voucher on ₹3,00,000 annual spends, annual fee (₹1,499) reversal on ₹2,00,000 spends, lounge access, fraud liability cover.",
+      "Card is stated as launched on the Visa Signature platform."
     ],
     "sources": [
       {
@@ -2514,8 +2521,8 @@
         "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/who-we-are/notices/disclosure-under-regulation-30-press-release-dec.pdf"
       }
     ],
-    "lastVerified": "2026-11-08",
-    "confidence": "medium"
+    "lastVerified": "2027-01-01",
+    "confidence": "high"
   },
   {
     "id": "axis-atlas",
@@ -2525,10 +2532,10 @@
     "upi": false,
     "reward": {
       "kind": "points",
-      "unitName": "EDGE Miles",
+      "unitName": "EDGE Mile",
       "inrPerUnit": 1,
-      "inrPerUnitNote": "Document: 1 EDGE Mile is equal to INR 1. Transfer to partners is 1 EDGE Mile = 2 partner points (except Marriott: 2 EDGE Miles = 1 Bonvoy point).",
-      "valueBasis": "the value Axis states; more if moved to airline partners",
+      "inrPerUnitNote": "1 EDGE Mile = ₹1 as stated by Axis Bank; miles cannot be en-cashed and are redeemed for travel or transferred to partners.",
+      "valueBasis": "1 EDGE Mile = ₹1 (stated)",
       "valueStated": true
     },
     "base": {
@@ -2552,10 +2559,11 @@
           "yatra"
         ],
         "capId": "travel-monthly",
+        "note": "Bookings via travel agents/OTAs earn only the base 2 Miles per ₹100; 5X is capped at ₹2,00,000 spend per month.",
         "evidence": {
           "quote": "Earn 5 EDGE Miles for every Rs. 100 spent on Travel EDGE, airline and hotel merchants up to cumulative transactions of Rs. 2,00,000 per month",
           "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -2582,17 +2590,15 @@
       "merchants": []
     },
     "notes": [
-      "Base earn: 2 EDGE Miles per ₹100 on other spends (applies to transactions on/after 20 Dec 2022; earlier 1 Mile per ₹100).",
-      "Travel: 5 EDGE Miles per ₹100 on Axis Bank Travel EDGE Portal, direct airline and direct hotel spends (identified by Visa MCC). The Travel EDGE portal is not in the merchant enum, so it is not listed as a merchant; the rule lists only airline and hotel merchants.",
-      "Bookings via travel agents/OTAs earn only the 2 Miles base; the OTA merchants in the enum are listed in excludeMerchants.",
-      "Monthly cap: 5X applies up to ₹2,00,000 cumulative spend per month = 10,000 Miles; above that, 2 Miles per ₹100 (base). Cap amount is derived (2,00,000 × 0.05).",
-      "Exclusions from EDGE Miles earn (from 20 April 2024): gold/jewellery, rent, wallet, government institutions, insurance, fuel, utilities, telecom, gift cards, and bridge/road fees & tolls. Gift cards and tolls have no category in the enum, so they are not in the exclusions list. Gift cards are separately stated to earn no rewards. Tolls/bridge/road fees exclusion is stated for milestone with effect 21 Aug 2026 and in the earn exclusion table.",
-      "Tier and milestone spend thresholds exclude the same categories; milestone also excludes rent and wallet from 5 March 2023.",
-      "Not representable as earn rules: welcome benefit (2,500 Miles within 37 days for cards sourced from 20 Apr 2024), annual benefit (Gold 2,500 / Platinum 5,000 Miles on paying ₹5,000+GST fee), milestone benefit (2,500 at ₹3L, additional 2,500 at ₹7.5L, additional 5,000 at ₹15L), lounge access by tier, tier upgrade at ₹7.5L and ₹15L annual spend.",
-      "Miles transfer capped at 1,50,000 EDGE Miles per calendar year (Group A 30,000, Group B 1,20,000). Redemption fees: ₹99 per redemption, ₹199 per transfer (website).",
-      "Fees affecting spend: 1% fee on rent, wallet load ≥₹10,000, fuel ≥₹50,000, utilities ≥₹25,000, education via third-party apps, online gaming ≥₹10,000 per cycle (website).",
-      "Network and UPI are not stated in the documents (Visa is mentioned only for MCC identification), so network and upi are omitted despite the supplied metadata.",
-      "Documents note T&Cs will be updated with effect from 20 June 2025; no change to earn rates is stated. The PDF contains a 21 Aug 2026 effective date, which is taken as stated."
+      "Earn rates confirmed by the T&C PDF: 5 EDGE Miles per ₹100 on Travel EDGE portal, direct airline and direct hotel spends (capped at ₹2,00,000 spend per month); 2 EDGE Miles per ₹100 on all other spends (applies to transactions on/after 20 Dec 2022; earlier 1 Mile per ₹100).",
+      "Above ₹2,00,000 per month of travel spends, earn drops to 2 Miles per ₹100, so cap overflow is 'base'. Cap amount of 10,000 miles = 5 miles x ₹2,00,000 / 100.",
+      "Axis Bank Travel EDGE portal is named as an eligible 5X channel but is not in the merchant enum, so it is not mapped; the rule lists only airline and hotel merchants.",
+      "Direct airline/hotel identification is based on Visa MCCs. Bookings through travel agents, corporate agents or OTAs (and their websites/IVR) earn only 2 Miles per ₹100. Existing OTA excludeMerchants entries are consistent with this and kept.",
+      "Excluded from EDGE Miles earn from 20 April 2024 onwards: gold/jewellery, rent, wallet, government institutions, insurance, fuel, utilities and telecom.",
+      "The same categories are excluded from tier and milestone spend thresholds. Milestone benefits (2,500 miles at ₹3L, additional 2,500 at ₹7.5L, additional 5,000 at ₹15L), annual tier benefits (2,500 Gold, 5,000 Platinum), welcome benefit (2,500 miles, varies by issue date) and lounge access are not earn rates and are not represented.",
+      "Rent, wallet, fuel, utility and education transaction fees and the 1% fuel surcharge waiver are mentioned on the product page but are not representable as earn rules.",
+      "The product page says T&Cs will be updated from 20 June 2025 and from 1 Jan 2027, but the update contents are not in the provided text. Earn rates are therefore taken from the PDF and page as shown.",
+      "Network and UPI usage are not stated in the documents (Visa only appears in the MCC reference) and are omitted."
     ],
     "sources": [
       {
@@ -2604,7 +2610,7 @@
         "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card"
       }
     ],
-    "lastVerified": "2026-11-08",
+    "lastVerified": "2027-01-01",
     "confidence": "high"
   },
   {
@@ -2636,15 +2642,16 @@
       {
         "id": "hpcl-fuel-cashback",
         "label": "4% cashback on fuel at HPCL pumps (cap ₹200/month)",
-        "rate": 0.16,
+        "rate": 0.04,
         "merchants": [
           "hpcl"
         ],
         "capId": "hpcl-fuel-cap",
+        "note": "Cashback applies at HPCL fuel pumps only; 4% is capped at ₹200 cashback per month.",
         "evidence": {
-          "quote": "The Cardholder(s) are entitled to 4% cashback on fuel purchases, where such cashback shall be capped at INR 200 per month ... the benefit is applicable on spends at HPCL fuel pumps only",
+          "quote": "The Cardholder(s) are entitled to 4% cashback on fuel purchases, where such cashback shall be capped at INR 200 per month.",
           "source": "https://www.icici.bank.in/managed-assets/docs/terms-condition/hpcl-super-saver-credit-card-tnc.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       },
       {
@@ -2659,7 +2666,7 @@
         "evidence": {
           "quote": "For every ₹100 spent, you earn 20 ICICI Bank Reward Points, capped at 400 ICICI Bank Reward points per month.",
           "source": "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -2667,7 +2674,7 @@
       {
         "id": "hpcl-fuel-cap",
         "label": "HPCL fuel cashback cap ₹200 per month",
-        "amount": 800,
+        "amount": 200,
         "period": "month",
         "overflow": "none"
       },
@@ -2686,17 +2693,16 @@
       "merchants": []
     },
     "notes": [
-      "The 4% HPCL fuel cashback is paid in rupees; it is stored as 0.16 points per ₹1 (at ₹0.25 a point) so it adds up with the reward points. The ₹200 monthly cap is stored as 800 points.",
-      "Two sources: the T&C (June 2021) and the current ICICI web page (2026). Where they conflict, the web page wins. The T&C cap the accelerated points at 400 per statement cycle; the web page says per month, so I used a monthly cap. The web page also adds groceries to the accelerated category.",
-      "Base rate: 2 ICICI Bank Reward Points per ₹100 (0.02 per ₹1) on non-fuel, non-utility, non-department-store spends, both domestic and international.",
-      "The fuel cashback is a rupee cashback. Its rate (0.04) and cap (₹200/month) are in rupees. The utility/grocery rate (0.20) and cap (400) are in reward points. The two cap units differ.",
-      "Fuel cashback applies only at HPCL fuel pumps and the HP Pay app (HPCL merchant). Fuel is excluded from earning reward points, so the fuel category is excluded and the HPCL merchant rule applies. No minimum transaction amount is required.",
-      "The web page says the 5% fuel saving is 4% cashback plus a 1% fuel surcharge waiver, on transactions between ₹400 and ₹4,000. The surcharge waiver is not modeled.",
-      "An extra 1.5% on fuel at HPCL is stated as 6 Payback points per ₹100 (T&C) and as Happy Coins on HP Pay app purchases (web page). It is not modeled because the reward type and unit conflict between the two sources.",
-      "Department stores are not in the category enum and are not mapped. Only utilities and grocery are mapped. 'Department store' spends earn the accelerated rate per the document but cannot be represented.",
-      "The following do not earn reward points but cannot be mapped to enum categories: cash advances, EMI/balance transfer/PLCC spends, fees and interest, and reversed transactions.",
-      "Reward value (₹ per point), network and UPI status are not stated in the documents, so reward, network and upi are omitted. The documents mention RuPay and Amex variants, but not the network of this card.",
-      "Other benefits not modeled: 2,000 joining points, ₹100 HP Pay welcome bonus, annual fee waiver at ₹1.5 lakh spend, movie offers, lounge access and roadside assistance."
+      "Base: 2 ICICI Bank Reward Points per ₹100 (domestic and international) on non-fuel, utility and departmental store spends (T&C).",
+      "Fuel transactions are excluded from earning Reward Points (T&C); fuel category is excluded and the HPCL merchant rule (4% cashback) takes precedence at HPCL outlets.",
+      "Units are mixed and the document states no ₹ value for an ICICI Bank Reward Point, so reward is omitted. The fuel rule and its cap (₹200) are in cashback rupees as stated. The essentials rule and its cap (400) are in reward points. The previous record converted fuel to points (0.16 and 800) using an unstated point value. I replaced that with the stated 4% and ₹200.",
+      "Utilities/department store accelerated rate: T&C (June 2021) says 5% back as reward points on utility and departmental stores, capped at 400 points per statement cycle. The current website adds groceries and says 400 points per month. The website is more recent, so it wins. I kept the cap as monthly.",
+      "'Department stores' has no matching category enum, so only utilities and grocery are mapped. Department-store spends are not represented.",
+      "Not modelled: 1% fuel surcharge waiver (on transactions ₹400–₹4,000 per the website). It is a savings benefit, not an earn rate. The website's '5% fuel savings' is 4% cashback plus 1% surcharge waiver.",
+      "Not modelled: additional 1.5% on HPCL fuel. The T&C call it 6 Payback points per ₹100 at HPCL outlets. The website calls it Happy Coins through the HP Pay app. The two sources differ and no ₹ value is given.",
+      "Not modelled: joining benefit (2,000 reward points; ₹100 welcome bonus on first HP Pay recharge of ₹1,000+), annual fee waiver at ₹1.5 lakh spend, BookMyShow and lounge offers, roadside assistance.",
+      "Excluded from earning points per T&C: cash advances, interest and fees, EMI, balance transfer and PLCC spends. Only fuel maps to an exclusion category.",
+      "Network is not clearly stated for this card (the website mentions a RuPay variant and an Amex variant), so it is omitted."
     ],
     "sources": [
       {
@@ -2708,8 +2714,8 @@
         "url": "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver"
       }
     ],
-    "lastVerified": "2026-11-08",
-    "confidence": "medium"
+    "lastVerified": "2027-01-01",
+    "confidence": "\"medium\""
   },
   {
     "id": "amex-mrcc",
@@ -2790,13 +2796,12 @@
       "merchants": []
     },
     "notes": [
-      "Base rate: 1 Membership Rewards point per Rs. 50 spent (0.02 points per Re 1) on all spends, per the T&C table for the American Express Platinum Travel Credit Card and the card page. No bonus category rates are stated, so there are no rules.",
-      "Excluded (no points): Fuel (petrol, diesel, CNG and other OMC products), Insurance, and Utilities (household electricity, water, gas). Telecommunications is explicitly shown as earning 1 point per Rs. 50, so it is not excluded.",
-      "Not representable: no points on cash transactions, cash advances, balance transfers, fees and charges, or foreign exchange purchases. No points on EMI selected on a merchant's website or at a merchant's terminal (effective 15 Mar 2020). Points are still earned on EMI via SafeKey and on post-purchase EMI conversions.",
-      "Not representable: milestone benefits. These are a 10,000-point welcome gift for spending Rs. 15,000 within 90 days, 10,000 points for Rs. 4 lakh spend in a membership year, and a Rs. 20,000 Taj voucher for Rs. 7 lakh spend.",
-      "Network, UPI and reward value are omitted because the documents do not state them. The T&C only gives 'INR 1 = 4 MR Points' for credit adjustment after card cancellation, which is 0.25 per point. That differs from the 0.4 in the supplied metadata, and the most common redemption value is not stated.",
-      "The T&C PDF is generic Membership Rewards terms and the card page is consistent with it. The Platinum Travel card's own rate is the 1 point per Rs. 50 base, so the Platinum card's 5X fuel and 3X overseas rates were not used. Nothing was in conflict between the documents.",
-      "Confidence lowered from high to medium on 9 Nov 2026: the ₹0.4 point value is not stated in the issuer documents (see inrPerUnitNote)."
+      "Base earn: 1 Membership Rewards point per ₹50 spent = 0.02 points per ₹1. The document says 'Earn 1 Membership Rewards Point for every ₹50 spent except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale'. This matches the current record.",
+      "Excluded: fuel (petrol, diesel and CNG from OMCs), insurance, and utilities (household electricity, gas and water). These match the current record.",
+      "Also excluded but not representable as categories: cash transactions, and EMI options selected on a merchant's website or at a merchant terminal (e.g. Chip and PIN at a Croma store). EMI transactions through American Express SafeKey and post-purchase EMI conversions still earn points.",
+      "Milestone bonuses are not representable as earn rates: 10,000 points on spending ₹15,000 within 90 days (welcome gift, first year only), 10,000 points on ₹4 lakh spend in a Card Membership year, and a ₹20,000 Taj voucher on ₹7 lakh spend in a Card Membership year. Lounge access depends on quarterly spend thresholds.",
+      "The document does not state a rupee value per Membership Rewards point, so the reward block is omitted. It also doesn't state the network in the enum format, so network is omitted.",
+      "The first document (Membership Rewards T&C) only contains links and no rate information."
     ],
     "sources": [
       {
@@ -2808,7 +2813,7 @@
         "url": "https://americanexpress.com/in/credit-cards/platinum-travel-credit-card"
       }
     ],
-    "lastVerified": "2026-11-08",
+    "lastVerified": "2027-01-01",
     "confidence": "medium"
   },
   {
@@ -2819,10 +2824,10 @@
     "upi": false,
     "reward": {
       "kind": "points",
-      "unitName": "IDFC reward points",
+      "unitName": "Reward Point",
       "inrPerUnit": 0.25,
-      "inrPerUnitNote": "Website: 1 Reward Point = ₹0.25; a ₹99 + GST fee applies to each redemption transaction.",
-      "valueBasis": "the value IDFC FIRST states (₹99 fee per redemption)",
+      "inrPerUnitNote": "Standard value of 1 Reward Point is ₹0.25; a redemption fee of ₹99 + GST applies to each redemption transaction.",
+      "valueBasis": "standard redemption value (₹0.25 per point)",
       "valueStated": true
     },
     "base": {
@@ -2840,7 +2845,7 @@
         "evidence": {
           "quote": "You will now earn 10X rewards starting from your very first eligible transaction, with no minimum spend required - on Dining, Travel, and International purchases",
           "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Millennia-Credit-Card-Communication-May-26.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       },
       {
@@ -2853,7 +2858,7 @@
         "evidence": {
           "quote": "You will now earn 10X rewards starting from your very first eligible transaction, with no minimum spend required - on Dining, Travel, and International purchases",
           "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Millennia-Credit-Card-Communication-May-26.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       },
       {
@@ -2867,7 +2872,7 @@
         "evidence": {
           "quote": "All other spend categories earn 3X Reward Points; except insurance, utilities, railways, and FASTag recharges which will continue earning 1X Reward Points",
           "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Millennia-Credit-Card-Communication-May-26.pdf",
-          "checked": "2026-11-09"
+          "checked": "2027-01-01"
         }
       }
     ],
@@ -2879,17 +2884,18 @@
       "merchants": []
     },
     "notes": [
-      "Rates are stated only as multiples (1X/3X/10X). Rupee conversion uses the website's example that 1X = 1 point per ₹150, so 3X = 0.02 and 10X ≈ 0.0667 points per ₹1. The website gives this only as an example ('for instance... depending on your card'), not specifically for Millennia, so treat the per-rupee rates as an assumption.",
-      "Base rate is 3X, from 'All other spend categories earn 3X Reward Points'.",
-      "The 18 June 2026 update (document 1) is the most recent and supersedes the older ₹20,000-per-billing-cycle threshold for 10X. The website still says 'up to 10X' and mentions 3X below ₹20,000. Where they conflict I followed the later update.",
-      "International purchases earn 10X from the first transaction, but there is no enum category or merchant for 'international merchants'. I left this out of the rules.",
-      "Railways and FASTag recharges earn 1X. Neither maps cleanly to the category enum, so I left them out of the rules. Railways are not in the stated travel MCC lists (3000-3350, 3501-3853, 7011, 4511, 4722, 4723).",
-      "No points on fuel (excluded as a category), EMI transactions or cash withdrawals. EMI and cash withdrawals have no enum category, so they are not in the exclusions.",
-      "The UPI structure (1X up to ₹2,000, 3X above) is stated only for cardholders who opted for FIRST DIGITAL. It is not clearly a Millennia rule, so I did not model it.",
-      "Rewards are earned only on spends up to the credit limit per billing cycle. This is not representable as a reward-unit cap, so no cap was added.",
-      "Bonus points on travel bookings via the IDFC FIRST Bank Mobile App are 20% on hotels and 10% on flights, on top of base rewards. This is not representable as a rate, so it is not modelled.",
-      "Non-reward benefits are not modelled: 25% off movie tickets up to ₹100 per month, 1% fuel surcharge waiver up to ₹200, railway lounge access, roadside assistance. Points are valid for 24 months.",
-      "Network (Visa) and UPI flags are not stated in the documents, so they are omitted."
+      "Effective 18 June 2026 update: 10X now applies from the first eligible transaction on dining, travel and international spends, with no ₹20,000 minimum spend. Earlier versions unlocked 10X only after ₹20,000 per billing cycle; the newer letter wins.",
+      "The documents give only multipliers (10X / 3X / 1X), not a rupee rate per point. The rates (1X = 1/150 = 0.006667, 3X = 0.02, 10X = 0.066667) are carried over from the current record. The rewards web page only gives '1 point per ₹150' as an example that depends on the card, so the ₹150 basis is not confirmed for this card.",
+      "Base 3X applies to all other spends, so base stays at 0.02, as in the current record.",
+      "Dining MCCs 5812, 5813, 5814 (including food delivery) and travel MCCs 3000-3350, 3501-3853, 7011, 4511, 4722, 4723 are used as the category definitions.",
+      "International purchases earn 10X (merchants outside India). There is no international category or channel in the schema, so this rule is not represented. Those spends will show the base rate.",
+      "Railways and FASTag recharges earn 1X. The schema has no railways or FASTag category, so they are not represented. Only insurance and utilities are in the 1X rule.",
+      "UPI for FIRST DIGITAL cardholders: 1X for UPI transactions up to ₹2,000 and 3X above ₹2,000. This is not representable (no max-transaction limit), so it is omitted. It applies to FIRST DIGITAL cardholders only, not this card's standard usage.",
+      "No reward points on fuel spends, EMI transactions or cash withdrawals. Fuel is excluded. EMI and cash withdrawals have no schema category.",
+      "Rewards are earned only on spends up to the credit limit per billing cycle. This cannot be modelled as a cap in reward units, so it is omitted.",
+      "Bonus reward points on travel bookings via the IDFC FIRST Bank Mobile App: 20% on hotels and 10% on flights, on top of base rewards. This is a percentage bonus on points and is not represented.",
+      "Non-reward benefits (25% off up to ₹100 on movies monthly, 1% fuel surcharge waiver up to ₹200, railway lounge, roadside assistance) and 24-month points validity are not modelled.",
+      "All three existing rules are confirmed by the updated letter. The record's evidence quotes were kept, though the source metadata could not be carried in the evidence string. Network is not stated."
     ],
     "sources": [
       {
@@ -2901,8 +2907,8 @@
         "url": "https://www.idfcfirst.bank.in/credit-card/benefits/rewards-points"
       }
     ],
-    "lastVerified": "2026-11-08",
-    "confidence": "medium"
+    "lastVerified": "2027-01-01",
+    "confidence": "[\"medium\"][0]"
   },
   {
     "id": "sbi-simplyclick",
